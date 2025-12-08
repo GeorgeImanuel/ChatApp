@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { View, Text, TextInput, Button, StyleSheet, Alert, ActivityIndicator } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../App";
-import { auth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "../firebase";
+import { auth, signInWithEmailAndPassword } from "../firebase";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Login">;
 
@@ -20,20 +20,6 @@ export default function LoginScreen({ navigation }: Props) {
       // Sukses: App.tsx akan otomatis memindahkan ke Chat
     } catch (error: any) {
       Alert.alert("Login Gagal", error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Fungsi Register
-  const handleRegister = async () => {
-    if (!email || !password) return Alert.alert("Error", "Isi email dan password!");
-    setLoading(true);
-    try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      Alert.alert("Sukses", "Akun berhasil dibuat!");
-    } catch (error: any) {
-      Alert.alert("Gagal Daftar", error.message);
     } finally {
       setLoading(false);
     }
@@ -66,7 +52,7 @@ export default function LoginScreen({ navigation }: Props) {
         <View style={styles.btnContainer}>
           <Button title="Login" onPress={handleLogin} />
           <View style={{height: 10}} />
-          <Button title="Daftar Akun Baru" onPress={handleRegister} color="gray" />
+          <Button title="Daftar Akun Baru" onPress={() => navigation.navigate("Register")} color="gray" />
         </View>
       )}
     </View>

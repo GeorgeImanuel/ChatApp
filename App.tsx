@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import LoginScreen from "./screens/LoginScreen";
+import RegisterScreen from "./screens/RegisterScreen";
 import ChatScreen from "./screens/ChatScreen";
 import { ActivityIndicator, View, Text } from "react-native";
 
@@ -13,6 +14,7 @@ import { auth } from "./firebase";
 
 export type RootStackParamList = {
   Login: undefined;
+  Register: undefined;
   Chat: undefined;
 };
 
@@ -67,7 +69,10 @@ export default function App() {
         {user ? (
           <Stack.Screen name="Chat" component={ChatScreen} />
         ) : (
-          <Stack.Screen name="Login" component={LoginScreen} />
+          <>
+            <Stack.Screen name="Login" component={LoginScreen} />
+            <Stack.Screen name="Register" component={RegisterScreen} />
+          </>
         )}
       </Stack.Navigator>
     </NavigationContainer>
